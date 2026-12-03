@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resumo do Treino - Formato HYROX Dupla</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter e Oswald para estética esportiva de alta performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome para ícones esportivos e de interface -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif'],
+                    },
+                    colors: {
+                        hyrox: {
+                            yellow: '#FACC15',
+                            amber: '#F59E0B',
+                            dark: '#09090B',
+                            card: '#18181B',
+                            border: '#27272A'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos de impressão otimizados */
+        @media print {
+            body {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-card {
+                border: 1px solid #cccccc !important;
+                background-color: #f9f9f9 !important;
+                color: #000000 !important;
+                break-inside: avoid;
+            }
+            .text-hyrox-yellow {
+                color: #b45309 !important;
+            }
+        }
+        /* Barra de rolagem personalizada */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090B;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272A;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FACC15;
+        }
+    </style>
+</head>
+<body class="bg-hyrox-dark text-zinc-100 font-sans antialiased selection:bg-hyrox-yellow selection:text-black min-h-screen flex flex-col">
+
+    <!-- Barra Superior Fixa com Cronômetro e Ações -->
+    <header class="sticky top-0 z-40 bg-hyrox-dark/90 backdrop-blur-md border-b border-hyrox-border no-print">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Logo / Título -->
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-lg bg-hyrox-yellow text-black flex items-center justify-center font-display font-bold text-xl tracking-tighter shadow-lg shadow-yellow-500/20">
+                    HX
+                </div>
+                <div>
+                    <span class="font-display font-bold uppercase tracking-wider text-lg leading-none block text-white">Simulado Dupla</span>
+                    <span class="text-[11px] text-zinc-400 uppercase tracking-widest font-medium">Endurance &amp; Força</span>
+                </div>
+            </div>
+
+            <!-- Cronômetro Integrado -->
+            <div class="flex items-center gap-2 bg-zinc-900 border border-zinc-800 px-3 py-1.5 rounded-xl shadow-inner">
+                <i class="fa-solid fa-stopwatch text-hyrox-yellow text-sm animate-pulse" id="timer-icon"></i>
+                <span id="timer-display" class="font-mono font-bold text-lg sm:text-xl text-white tracking-wider w-24 text-center">00:00:00</span>
+                <div class="flex items-center gap-1 border-l border-zinc-800 pl-2">
+                    <button id="btn-timer-toggle" onclick="toggleTimer()" class="p-1.5 rounded-lg bg-hyrox-yellow text-black hover:bg-yellow-300 transition text-xs font-bold flex items-center gap-1" title="Iniciar / Pausar Cronômetro">
+                        <i class="fa-solid fa-play" id="timer-btn-icon"></i>
+                        <span class="hidden sm:inline" id="timer-btn-text">Iniciar</span>
+                    </button>
+                    <button onclick="resetTimer()" class="p-1.5 rounded-lg bg-zinc-800 text-zinc-300 hover:bg-zinc-700 hover:text-white transition text-xs" title="Zerar Cronômetro">
+                        <i class="fa-solid fa-rotate-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Botão Imprimir / Salvar PDF -->
+            <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 text-xs sm:text-sm font-medium transition flex items-center gap-2">
+                <i class="fa-solid fa-print text-hyrox-yellow"></i>
+                <span class="hidden md:inline">Imprimir / PDF</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Banner Principal -->
+    <section class="relative overflow-hidden border-b border-hyrox-border">
+        <!-- Imagem de Fundo com Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img 
+                src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1600&q=80" 
+                alt="Arena de Treino Funcional" 
+                class="w-full h-full object-cover object-center opacity-25"
+                onerror="this.style.display='none'"
+            >
+            <div class="absolute inset-0 bg-gradient-to-t from-hyrox-dark via-hyrox-dark/80 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-hyrox-dark via-hyrox-dark/60 to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 max-w-6xl mx-auto px-4 py-10 sm:py-14">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-hyrox-yellow/15 border border-hyrox-yellow/30 text-hyrox-yellow text-xs font-semibold uppercase tracking-wider mb-4">
+                <i class="fa-solid fa-fire-flame-curved"></i> WOD Oficial da Dupla
+            </div>
+            
+            <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-bold uppercase tracking-tight text-white mb-4">
+                Resumo do <span class="text-hyrox-yellow">Treino</span>
+            </h1>
+            
+            <p class="text-zinc-300 text-base sm:text-lg max-w-2xl leading-relaxed mb-8">
+                Desafio híbrido de resistência cardiovascular e força funcional. Clique em qualquer estação abaixo para visualizar a execução técnica, dividir a estratégia e tirar suas dúvidas em tempo real.
+            </p>
+
+            <!-- Cards de Resumo Rápido e Regras -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- Volume Total -->
+                <div class="bg-zinc-900/90 backdrop-blur border border-zinc-800 rounded-2xl p-5 flex items-start gap-4 print-card">
+                    <div class="w-11 h-11 rounded-xl bg-hyrox-yellow/10 border border-hyrox-yellow/30 text-hyrox-yellow flex items-center justify-center shrink-0 text-lg">
+                        <i class="fa-solid fa-flag-checkered"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400 block mb-1">Volume Total</span>
+                        <p class="text-white font-bold text-base sm:text-lg leading-snug">
+                            Total: 4 km de corrida + todas as estações.
+                        </p>
+                        <span class="text-xs text-zinc-400 mt-1 block">3.200m divididos entre estações + 800m finais/adicionais</span>
+                    </div>
+                </div>
+
+                <!-- Regra da Dupla -->
+                <div class="bg-zinc-900/90 backdrop-blur border border-zinc-800 rounded-2xl p-5 flex items-start gap-4 print-card">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0 text-lg">
+                        <i class="fa-solid fa-people-arrows"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400 block mb-1">Regra da Dupla</span>
+                        <p class="text-zinc-200 text-sm leading-relaxed">
+                            Enquanto um atleta executa sua metade da estação, o outro descansa. A corrida de 400 m pode ser feita pelos dois juntos.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Observação de Formato -->
+                <div class="bg-zinc-900/90 backdrop-blur border border-zinc-800 rounded-2xl p-5 flex items-start gap-4 print-card">
+                    <div class="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center shrink-0 text-lg">
+                        <i class="fa-solid fa-circle-info"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-amber-400 block mb-1">Observação Importante</span>
+                        <p class="text-zinc-300 text-sm leading-relaxed">
+                            As distâncias das estações seguem o formato HYROX individual como referência, mas as quantidades foram adaptadas para uma dupla. Não é o regulamento oficial de Doubles.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conteúdo Principal: Progresso + Lista de Exercícios -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-8 sm:py-12">
+        
+        <!-- Barra de Progresso do Checklist -->
+        <div class="bg-hyrox-card border border-hyrox-border rounded-2xl p-4 sm:p-5 mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-zinc-800 flex items-center justify-center text-hyrox-yellow">
+                    <i class="fa-solid fa-list-check text-lg"></i>
+                </div>
+                <div>
+                    <h2 class="font-bold text-white text-sm sm:text-base">Progresso do Treino</h2>
+                    <p class="text-xs text-zinc-400">Marque as estações conforme a dupla concluir cada etapa</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-4 flex-1 sm:max-w-md">
+                <div class="w-full bg-zinc-800 rounded-full h-3 overflow-hidden">
+                    <div id="progress-bar" class="bg-hyrox-yellow h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+                <span id="progress-text" class="font-mono font-bold text-sm text-hyrox-yellow whitespace-nowrap">0 / 9</span>
+                <button onclick="resetChecklist()" class="text-xs text-zinc-400 hover:text-white underline" title="Desmarcar tudo">Limpar</button>
+            </div>
+        </div>
+
+        <!-- Cabeçalho da Seção de Exercícios -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
+            <div>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold uppercase tracking-wide text-white">
+                    Estações &amp; Volumes da Dupla
+                </h2>
+                <p class="text-sm text-zinc-400">Clique em <span class="text-hyrox-yellow font-medium">"Execução e Dúvidas"</span> para ver fotos, técnicas e perguntas frequentes.</p>
+            </div>
+            <div class="text-xs text-zinc-400 bg-zinc-900 border border-zinc-800 px-3 py-1.5 rounded-lg self-start sm:self-auto">
+                <i class="fa-solid fa-hand-pointer text-hyrox-yellow mr-1.5"></i> Interativo: clique nos cards para detalhes
+            </div>
+        </div>
+
+        <!-- Grid de Exercícios (Gerado dinamicamente via JS) -->
+        <div id="exercises-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Cards injetados aqui -->
+        </div>
+
+        <!-- Tabela Resumo Consolidada (Para visualização rápida / impressão) -->
+        <div class="mt-12 bg-hyrox-card border border-hyrox-border rounded-2xl overflow-hidden print-card">
+            <div class="px-6 py-4 border-b border-hyrox-border flex items-center justify-between bg-zinc-900/60">
+                <h3 class="font-display text-lg font-bold uppercase tracking-wider text-white flex items-center gap-2">
+                    <i class="fa-solid fa-table-list text-hyrox-yellow"></i> Quadro Geral do Treino
+                </h3>
+                <span class="text-xs font-medium text-zinc-400">Referência HYROX Adaptado</span>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-zinc-800 text-xs uppercase tracking-wider text-zinc-400 bg-zinc-900/30">
+                            <th class="py-3.5 px-6 font-semibold">#</th>
+                            <th class="py-3.5 px-6 font-semibold">Exercício</th>
+                            <th class="py-3.5 px-6 font-semibold">Total da Dupla</th>
+                            <th class="py-3.5 px-6 font-semibold hidden sm:table-cell">Divisão Sugerida</th>
+                            <th class="py-3.5 px-6 font-semibold text-right no-print">Ajuda</th>
+                        </tr>
+                    </thead>
+                    <tbody id="summary-table-body" class="divide-y divide-zinc-800/70 text-sm">
+                        <!-- Linhas injetadas via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="border-t border-hyrox-border bg-zinc-950 py-6 mt-12 no-print">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+            <p>Planilha Interativa de Treino Híbrido • Formato adaptado para Duplas.</p>
+            <p>Bons treinos! Mantenha a comunicação constante com sua dupla nas transições.</p>
+        </div>
+    </footer>
+
+    <!-- MODAL DE DETALHES DO EXERCÍCIO E TIRA-DÚVIDAS -->
+    <div id="exercise-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-sm overflow-y-auto" aria-modal="true" role="dialog">
+        <div class="bg-zinc-900 border border-zinc-700 rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl my-auto transform transition-all">
+            
+            <!-- Topo com Imagem e Botão Fechar -->
+            <div class="relative h-52 sm:h-64 bg-zinc-800 overflow-hidden">
+                <img id="modal-image" src="" alt="Foto do exercício" class="w-full h-full object-cover object-center">
+                <!-- Fallback SVG container caso imagem falhe -->
+                <div id="modal-svg-fallback" class="hidden w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-zinc-800 to-zinc-950 text-hyrox-yellow p-6">
+                    <!-- SVG injetado via JS -->
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-zinc-900 via-zinc-900/40 to-transparent"></div>
+                
+                <!-- Botão Fechar -->
+                <button onclick="closeModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/60 hover:bg-hyrox-yellow text-white hover:text-black border border-white/10 flex items-center justify-center transition backdrop-blur-md" aria-label="Fechar janela">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+
+                <!-- Badge e Título sobre a imagem -->
+                <div class="absolute bottom-4 left-6 right-6 flex flex-wrap items-end justify-between gap-2">
+                    <div>
+                        <span id="modal-badge" class="inline-block px-2.5 py-0.5 rounded-md bg-hyrox-yellow text-black font-bold text-xs uppercase tracking-wider mb-1.5">Estação</span>
+                        <h3 id="modal-title" class="font-display text-3xl sm:text-4xl font-bold uppercase text-white tracking-tight">Nome do Exercício</h3>
+                    </div>
+                    <div class="bg-black/70 backdrop-blur-md border border-zinc-700 px-4 py-2 rounded-xl text-right">
+                        <span class="text-[11px] uppercase tracking-wider text-zinc-400 block">Total da Dupla</span>
+                        <span id="modal-volume" class="font-display text-xl sm:text-2xl font-bold text-hyrox-yellow">1.000 m</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Corpo do Modal com Abas/Seções -->
+            <div class="p-6 max-h-[65vh] overflow-y-auto space-y-6">
+                
+                <!-- 1. Execução Técnica e Estratégia da Dupla -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-zinc-950/70 border border-zinc-800 rounded-2xl p-4">
+                        <h4 class="text-sm font-bold uppercase tracking-wider text-hyrox-yellow mb-2.5 flex items-center gap-2">
+                            <i class="fa-solid fa-person-running"></i> Como Executar
+                        </h4>
+                        <ul id="modal-steps" class="space-y-2 text-sm text-zinc-300 list-disc list-inside">
+                            <!-- Passos via JS -->
+                        </ul>
+                    </div>
+
+                    <div class="bg-zinc-950/70 border border-zinc-800 rounded-2xl p-4 flex flex-col justify-between">
+                        <div>
+                            <h4 class="text-sm font-bold uppercase tracking-wider text-emerald-400 mb-2.5 flex items-center gap-2">
+                                <i class="fa-solid fa-users-gear"></i> Estratégia da Dupla
+                            </h4>
+                            <p id="modal-strategy" class="text-sm text-zinc-300 leading-relaxed mb-3">
+                                <!-- Estratégia via JS -->
+                            </p>
+                        </div>
+                        <div class="bg-red-500/10 border border-red-500/20 rounded-xl p-3">
+                            <span class="text-xs font-bold text-red-400 uppercase block mb-0.5"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Atenção / No-Reps</span>
+                            <p id="modal-errors" class="text-xs text-zinc-300"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Área Interativa para Tirar Dúvidas -->
+                <div class="bg-zinc-800/40 border border-zinc-700/80 rounded-2xl p-4 sm:p-5">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="font-display text-lg font-bold uppercase tracking-wide text-white flex items-center gap-2">
+                            <i class="fa-solid fa-circle-question text-hyrox-yellow"></i> Central de Dúvidas do Exercício
+                        </h4>
+                        <span class="text-[11px] bg-zinc-800 text-zinc-400 px-2.5 py-1 rounded-full">Respostas Instantâneas</span>
+                    </div>
+
+                    <!-- Perguntas Frequentes Clicáveis -->
+                    <p class="text-xs text-zinc-400 mb-2.5">Clique em uma dúvida comum ou digite sua própria pergunta abaixo:</p>
+                    <div id="modal-faq-buttons" class="flex flex-wrap gap-2 mb-4">
+                        <!-- Botões de FAQ injetados via JS -->
+                    </div>
+
+                    <!-- Formulário para Digitar Dúvida -->
+                    <form onsubmit="handleCustomQuestion(event)" class="flex gap-2 mb-3">
+                        <input 
+                            type="text" 
+                            id="custom-question-input" 
+                            placeholder="Ex: Podemos trocar a cada 250m? Qual carga usar?" 
+                            class="flex-1 bg-zinc-950 border border-zinc-700 focus:border-hyrox-yellow rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none"
+                            required
+                        >
+                        <button type="submit" class="px-4 py-2.5 rounded-xl bg-hyrox-yellow hover:bg-yellow-300 text-black font-bold text-sm transition shrink-0 flex items-center gap-1.5">
+                            <span>Perguntar</span>
+                            <i class="fa-solid fa-paper-plane text-xs"></i>
+                        </button>
+                    </form>
+
+                    <!-- Caixa de Resposta do Coach Virtual -->
+                    <div id="qa-response-box" class="bg-zinc-950 border border-hyrox-yellow/40 rounded-xl p-4 text-sm text-zinc-200 hidden">
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-hyrox-yellow/20 text-hyrox-yellow flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-dumbbell"></i>
+                            </div>
+                            <div>
+                                <span id="qa-question-title" class="text-xs font-bold text-hyrox-yellow block mb-1">Dúvida selecionada</span>
+                                <p id="qa-answer-text" class="leading-relaxed text-zinc-300"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Rodapé do Modal -->
+            <div class="px-6 py-3.5 bg-zinc-950 border-t border-zinc-800 flex items-center justify-between">
+                <button id="modal-check-btn" onclick="toggleCurrentModalCheck()" class="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-2">
+                    <i class="fa-regular fa-square-check text-hyrox-yellow"></i>
+                    <span>Marcar estação como concluída</span>
+                </button>
+                <button onclick="closeModal()" class="px-5 py-2 rounded-xl bg-hyrox-yellow text-black font-bold text-xs sm:text-sm hover:bg-yellow-300 transition">
+                    Entendi, voltar ao treino
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Base de dados completa dos 9 exercícios do treino
+        const exercisesData = [
+            {
+                id: 'corrida',
+                order: '01',
+                name: 'Corrida',
+                total: '3.200 m',
+                splitHint: '8x 400m (Juntos ou alternado)',
+                category: 'Cardio / Transição',
+                icon: 'fa-person-running',
+                image: 'https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=900&q=80',
+                steps: [
+                    'Mantenha um ritmo sustentável (pace de prova, cerca de 80-85% do esforço máximo) para não chegar exausto nas estações.',
+                    'Conforme a regra do treino: os trechos de 400 m podem ser feitos pelos dois atletas correndo juntos.',
+                    'Controle a respiração nos últimos 50 metros antes de entrar na área da próxima estação.'
+                ],
+                strategy: 'Como os trechos de 400 m podem ser feitos juntos, usem a corrida para alinhar a estratégia da próxima estação e manter o ritmo constante sem que um distancie muito do outro.',
+                errors: 'Sair em tiro máximo na primeira corrida (quebra metabólica) ou perder tempo conversando parada na transição.',
+                faqs: [
+                    {
+                        q: 'Por que está 3.200 m na tabela e 4 km no total?',
+                        a: 'Na tabela base constam 3.200 m (equivalente a 8 voltas de 400 m entre as 8 estações), e o volume total geral do treino fecha em 4 km somando o aquecimento/volta final de corrida.'
+                    },
+                    {
+                        q: 'Precisamos correr exatamente no mesmo ritmo?',
+                        a: 'Vocês podem correr juntos os 400 m. Se um atleta for muito mais rápido, recomenda-se manter um ritmo próximo para chegarem juntos e iniciarem a estação imediatamente.'
+                    },
+                    {
+                        q: 'Podemos dividir a corrida também?',
+                        a: 'A regra específica deste treino libera que os 400 m sejam feitos pelos dois juntos! Isso garante que ambos acumulem o estímulo aeróbico principal.'
+                    }
+                ],
+                keywords: {
+                    'ritmo': 'Mantenha um pace confortável-forte (zona 3/4). O objetivo é recuperar o fôlego das estações de força.',
+                    'juntos': 'Sim! A regra do treino permite que os trechos de 400 m sejam corridos pelos dois atletas ao mesmo tempo.',
+                    '4km': 'Os 3.200 m representam os blocos intercalados (8x 400 m), totalizando 4 km com o trecho final do percurso.'
+                }
+            },
+            {
+                id: 'skierg',
+                order: '02',
+                name: 'SkiErg',
+                total: '1.000 m',
+                splitHint: '500 m cada (ou 2x 250 m)',
+                category: 'Estação 1 • Ergômetro',
+                icon: 'fa-person-skiing-nordic',
+                image: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=80',
+                steps: [
+                    'Posicione os pés na largura dos ombros, a cerca de um braço de distância da máquina.',
+                    'Inicie a puxada estendendo os braços acima da cabeça, usando o peso do corpo e contraindo o abdômen.',
+                    'Finalize a puxada com as mãos passando ao lado dos quadris, flexione levemente os joelhos e retorne com controle.'
+                ],
+                strategy: 'Dividam em blocos de 250 m (2 séries para cada) ou 500 m diretos por atleta. A troca no SkiErg leva menos de 3 segundos: basta o parceiro já estar posicionado ao lado para pegar as alças.',
+                errors: 'Puxar apenas com a força dos braços (tríceps) sem usar o tronco/abdômen, ou ajustar o damper (resistência) no nível 10 sem necessidade (use entre 5 e 7).',
+                faqs: [
+                    {
+                        q: 'Qual nível de resistência (Damper) devo usar?',
+                        a: 'Para a maioria dos atletas, o nível entre 5 e 7 oferece o melhor equilíbrio entre potência e velocidade de recuperação do volante, evitando fadiga precoce nos braços.'
+                    },
+                    {
+                        q: 'Como fazer a troca rápida na dupla?',
+                        a: 'Enquanto um atleta faz os últimos 30 metros, o parceiro já fica posicionado ao lado. Assim que bater a metragem, solta as alças e o outro assume imediatamente.'
+                    },
+                    {
+                        q: 'É melhor fazer 500 m cada ou quebrar em 250 m?',
+                        a: 'Quebrar em 2x 250 m permite manter um pace (parcial/500m) muito mais agressivo sem acumular tanto ácido lático nos ombros.'
+                    }
+                ],
+                keywords: {
+                    'damper': 'Ajuste a alavanca lateral entre 5 e 7 para homens e 4 e 6 para mulheres para manter alta cadência.',
+                    'troca': 'Troquem a cada 250 m para manter potência máxima sem perda de tempo na transição.',
+                    'braço': 'Use o quadril e o abdômen ("crunch") na descida para poupar seus tríceps para o Sled Push e Wall Balls.'
+                }
+            },
+            {
+                id: 'sled-push',
+                order: '03',
+                name: 'Sled Push',
+                total: '50 m',
+                splitHint: '25 m cada atleta',
+                category: 'Estação 2 • Força de Empurro',
+                icon: 'fa-dumbbell',
+                image: 'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=900&q=80',
+                steps: [
+                    'Segure nas barras verticais com os braços estendidos ou semiflexionados, mantendo os cotovelos travados perto do tronco.',
+                    'Incline o tronco para frente (cerca de 45 graus) mantendo a coluna neutra e o core firme.',
+                    'Empurre com passadas curtas, firmes e contínuas, usando a força das pernas e glúteos sem parar o trenó.'
+                ],
+                strategy: 'Como o total é 50 m (geralmente 2 raias de 25 m ou 4 de 12,5 m), cada atleta empurra 25 m. Mantenham o trenó em movimento: vencer a inércia inicial é o que mais gasta energia.',
+                errors: 'Deixar o quadril subir demais, arquear a lombar ou parar o trenó no meio da raia sem necessidade.',
+                faqs: [
+                    {
+                        q: 'Qual altura devo segurar na barra do trenó?',
+                        a: 'Segure mais abaixo se quiser maior tração e uso de glúteos/posteriores; segure no meio se preferir aliviar a lombar e manter a respiração mais livre.'
+                    },
+                    {
+                        q: 'Podemos trocar no meio da raia?',
+                        a: 'Sim, desde que o trenó não ultrapasse a linha de virada antes da conclusão. Trocar a cada 12,5 m ou 25 m funciona perfeitamente.'
+                    },
+                    {
+                        q: 'Que tênis é melhor para o Sled Push?',
+                        a: 'Use tênis com boa aderência no solado (grip). Evite solados muito lisos ou desgastados para não escorregar no carpete.'
+                    }
+                ],
+                keywords: {
+                    'carga': 'A carga deve ser pesada o suficiente para exigir força máxima de pernas, mas permitir caminhada contínua sem travar.',
+                    'costas': 'Mantenha o abdômen contraído e olhe para o chão à frente do trenó para alinhar a cervical e a lombar.',
+                    'parar': 'Evite parar no meio do percurso! Passos curtos e constantes vencem o atrito com muito menos desgaste.'
+                }
+            },
+            {
+                id: 'sled-pull',
+                order: '04',
+                name: 'Sled Pull',
+                total: '50 m',
+                splitHint: '25 m cada atleta',
+                category: 'Estação 3 • Força de Tração',
+                icon: 'fa-anchor',
+                image: 'https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?auto=format&fit=crop&w=900&q=80',
+                steps: [
+                    'Posicione-se dentro do quadrado demarcado (box do atleta) e segure a corda com as duas mãos.',
+                    'Use o peso do corpo inclinando-se para trás (posição de agachamento parcial) e caminhe para trás até o limite do box.',
+                    'Em seguida, puxe a corda alternando os braços ("mão sobre mão") com potência enquanto o parceiro organiza a sobra da corda.'
+                ],
+                strategy: 'Cada atleta puxa 25 m. Dica ouro de dupla: enquanto um atleta puxa o trenó, o parceiro que está descansando pode ajudar a organizar/afastar a corda sobrando para ela não enroscar nos pés!',
+                errors: 'Sair da área demarcada do atleta durante a puxada ou puxar apenas com os bíceps sem usar o peso do corpo e pernas.',
+                faqs: [
+                    {
+                        q: 'O parceiro pode ajudar organizando a corda?',
+                        a: 'Sim! Enquanto um puxa, o outro atleta pode manter o excesso de corda fora do caminho para evitar nós e tropeços (sem puxar o trenó).'
+                    },
+                    {
+                        q: 'É melhor caminhar para trás ou ficar parado puxando?',
+                        a: 'Combine os dois: dê 2 ou 3 passos para trás usando o peso do corpo para deslocar o trenó e finalize puxando com os braços.'
+                    },
+                    {
+                        q: 'Posso usar luvas ou magnésio?',
+                        a: 'Magnésio (giz) é altamente recomendado para proteger a pele das mãos e evitar que a corda escorregue.'
+                    }
+                ],
+                keywords: {
+                    'corda': 'Organize a corda atrás de você para não pisar nela durante o recuo.',
+                    'luva': 'Use magnésio para melhorar a pegada e evitar bolhas nas mãos.',
+                    'pernas': 'Agache levemente e use o peso do corpo para trás; isso poupa seus antebraços.'
+                }
+            },
+            {
+                id: 'burpee-broad-jump',
+                order: '05',
+                name: 'Burpee Broad Jump',
+                total: '80 m',
+                splitHint: '40 m cada (troca a cada 10-20 m)',
+                category: 'Estação 4 • Potência & Cardio',
+                icon: 'fa-frog',
+                image: 'https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=900&q=80',
+                steps: [
+                    'Apoie as mãos no chão perto dos pés e leve os pés para trás até encostar o peito totalmente no solo.',
+                    'Empurre o chão, traga os pés à frente (próximos às mãos, sem ultrapassá-las antes do salto).',
+                    'Salte para frente com os dois pés juntos (Broad Jump), aterrissando com os joelhos flexionados, e inicie o próximo burpee.'
+                ],
+                strategy: '80 metros exigem ritmo constante. Troquem a cada 10 m ou 20 m (ex: 4 séries de 10 m para cada). Quem estiver descansando já fica posicionado exatamente onde as mãos do parceiro tocarão o chão na troca.',
+                errors: 'Dar passos para frente antes do salto, não encostar o peito no chão ou dar saltos muito longos que esgotam as pernas logo nos primeiros 20 metros.',
+                faqs: [
+                    {
+                        q: 'Qual o tamanho ideal do salto?',
+                        a: 'Faça saltos médios e controlados (cerca de 1m a 1,20m). Saltos máximos gastam muita energia explosiva e atrasam a transição para o próximo burpee.'
+                    },
+                    {
+                        q: 'Posso subir do burpee dando um passo com cada pé (step-up)?',
+                        a: 'Sim! Subir dando um passo de cada vez ("step-up") poupa muito a frequência cardíaca em comparação com saltar os dois pés juntos para subir.'
+                    },
+                    {
+                        q: 'Como funciona a troca da dupla?',
+                        a: 'O atleta que vai entrar posiciona as mãos exatamente na linha onde o parceiro aterrissou os pés, sem ganhar distância extra.'
+                    }
+                ],
+                keywords: {
+                    'salto': 'Prefira saltos médios e contínuos em vez de saltos gigantes que queimam suas coxas.',
+                    'subida': 'Fazer o "step-up" (subir um pé de cada vez) ajuda a manter o batimento cardíaco sob controle.',
+                    'peito': 'O peito deve tocar claramente o chão em todas as repetições para validar o movimento.'
+                }
+            },
+            {
+                id: 'remo',
+                order: '06',
+                name: 'Remo (RowErg)',
+                total: '1.000 m',
+                splitHint: '500 m cada (ou 2x 250 m)',
+                category: 'Estação 5 • Ergômetro',
+                icon: 'fa-water',
+                image: 'https://images.unsplash.com/photo-1519505907962-0a6cb0167c73?auto=format&fit=crop&w=900&q=80',
+                steps: [
+                    'Prenda as tiras nos pés (na altura da base dos dedos) e segure o manete com pegada firme, mas sem tensão excessiva.',
+                    'Sequência da remada: 1º empurre com as pernas, 2º incline o tronco levemente para trás, 3º puxe o manete até a base do esterno.',
+                    'Retorne na ordem inversa: braços estendem, tronco inclina para frente, e só então flexione os joelhos.'
+                ],
+                strategy: 'Dividam 500 m cada (ou 2x 250 m). Na troca, deixe as tiras dos pés um pouco mais folgadas para conseguir tirar os pés rapidamente sem perder 15 segundos desamarrando.',
+                errors: 'Dobrar os joelhos antes de passar as mãos por cima deles no retorno, ou puxar com os braços antes de estender as pernas.',
+                faqs: [
+                    {
+                        q: 'Como ganhar tempo na troca do Remo?',
+                        a: 'Deixe a fivela da tira do pé pré-ajustada em um tamanho médio para que ambos consigam encaixar e retirar o pé deslizando o calcanhar rapidamente.'
+                    },
+                    {
+                        q: 'Qual cadência (spm) devo manter?',
+                        a: 'Mantenha entre 26 e 30 remadas por minuto (s/m) com puxada forte de pernas e retorno controlado.'
+                    },
+                    {
+                        q: 'Devo zerar o monitor na troca?',
+                        a: 'Não! O monitor deve contar regressivamente de 1.000 m até 0 m (ou somar até 1.000 m) no total da dupla.'
+                    }
+                ],
+                keywords: {
+                    'sequencia': 'Lembre-se da regra: Pernas -> Tronco -> Braços na puxada; Braços -> Tronco -> Pernas na volta.',
+                    'tira': 'Não aperte demais as tiras dos pés para não perder tempo precioso na transição da dupla.',
+                    'ritmo': 'Use a volta do carrinho para respirar fundo e recuperar a frequência cardíaca.'
+                }
+            },
+            {
+                id: 'farmers-carry',
+                order: '07',
+                name: "Farmer's Carry",
+                total: '200 m',
+                splitHint: '100 m cada atleta',
+                category: 'Estação 6 • Pegada & Core',
+                icon: 'fa-weight-hanging',
+                image: 'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=900&q=80',
+                steps: [
+                    'Segure um kettlebell ou halter em cada mão, mantendo os ombros encaixados para trás e para baixo (peito aberto).',
+                    'Caminhe em passos rápidos e firmes, mantendo o abdômen contraído para evitar que os pesos balancem e batam nas pernas.',
+                    'Ao passar os pesos para o parceiro, apoie-os no chão com controle antes da troca.'
+                ],
+                strategy: '200 m exigem bastante resistência de antebraço (pegada). Cada atleta carrega por 100 m (ou dividam em 4 tiros de 50 m para manter caminhada acelerada sem precisar soltar os pesos no meio).',
+                errors: 'Deixar os ombros caírem para frente (cifose), balançar excessivamente os pesos ou soltar os kettlebells de qualquer jeito no chão.',
+                faqs: [
+                    {
+                        q: 'Posso apoiar os pesos no chão para descansar?',
+                        a: 'Sim, se a pegada falhar, você pode apoiar no chão, sacudir os braços por 3 segundos e voltar. Porém, se a dupla trocar a cada 50 m, dificilmente precisarão parar.'
+                    },
+                    {
+                        q: 'Qual carga de referência?',
+                        a: 'No formato HYROX individual Open, usa-se 2x 24kg (masculino) ou 2x 16kg (feminino). Adaptem ao nível técnico da dupla.'
+                    },
+                    {
+                        q: 'Como proteger a pegada?',
+                        a: 'Envolva o polegar por cima dos dedos indicadores (hook grip adaptado) e caminhe rápido para reduzir o tempo sob tensão.'
+                    }
+                ],
+                keywords: {
+                    'pegada': 'Caminhe rápido! Quanto menor o tempo segurando o peso, menos fadiga acumula no antebraço.',
+                    'postura': 'Mantenha o olhar no horizonte e os ombros longe das orelhas.',
+                    'divisao': 'Dividir em 4x 50 m permite caminhar quase trotando com os pesos sem falhar a pegada.'
+                }
+            },
+            {
+                id: 'sandbag-lunges',
+                order: '08',
+                name: 'Sandbag Lunges',
+                total: '100 m',
+                splitHint: '50 m cada atleta',
+                category: 'Estação 7 • Resistência Muscular',
+                icon: 'fa-person-walking',
+                image: 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=900&q=80',
+                steps: [
+                    'Coloque a sandbag apoiada sobre os ombros/trapézio atrás do pescoço, segurando firmemente nas alças.',
+                    'Dê um passo à frente e flexione os joelhos até que o joelho de trás toque suavemente o chão.',
+                    'Estenda completamente os joelhos e o quadril no topo antes de dar o próximo passo.'
+                ],
+                strategy: '100 m de avanço são mentalmente desafiadores. Dividam em blocos de 25 m (2 séries para cada atleta). A troca deve ser feita colocando a bolsa nos ombros do parceiro diretamente ou apoiando rápido no chão.',
+                errors: 'Não encostar o joelho de trás no chão, não estender completamente o quadril entre os passos ou dar passos intermediários ("passinho de ajuste").',
+                faqs: [
+                    {
+                        q: 'O joelho precisa mesmo encostar no chão?',
+                        a: 'Sim! No padrão de movimento oficial, o joelho de trás deve tocar o solo a cada passada (sem bater com força para não machucar a patela).'
+                    },
+                    {
+                        q: 'Posso carregar a sandbag na frente do peito?',
+                        a: 'O padrão é apoiada nas costas (sobre os ombros/trapézio). Carregar na frente dificulta a respiração e cansa os braços antes dos Wall Balls.'
+                    },
+                    {
+                        q: 'Qual o peso de referência da Sandbag?',
+                        a: 'Referência Open: 20 kg (masculino) e 10 kg (feminino). Se estiverem em dupla mista, vocês podem usar a mesma bolsa ou trocar entre duas bolsas.'
+                    }
+                ],
+                keywords: {
+                    'joelho': 'Toque o joelho suavemente no chão em todas as passadas e estenda bem o corpo antes do próximo passo.',
+                    'peso': 'Referência: 20 kg masculino / 10 kg feminino. Mantenha a bolsa bem encaixada no trapézio.',
+                    'troca': 'Trocar a cada 25 m evita que as coxas travem antes da última estação (Wall Balls).'
+                }
+            },
+            {
+                id: 'wall-balls',
+                order: '09',
+                name: 'Wall Balls',
+                total: '100 reps',
+                splitHint: '50 reps cada (séries de 15-20)',
+                category: 'Estação 8 • Finalizador',
+                icon: 'fa-basketball',
+                image: 'https://images.unsplash.com/photo-1517963879433-6ad2b056d712?auto=format&fit=crop&w=900&q=80',
+                steps: [
+                    'Fique a cerca de um braço de distância da parede, segurando a medicine ball na altura do peito/queixo com os cotovelos fechados.',
+                    'Agache quebrando a paralela (quadril abaixo da linha dos joelhos) mantendo o tronco ereto.',
+                    'Suba explosivamente usando a força das pernas e arremesse a bola para atingir o alvo na parede (3,00 m masc / 2,70 m fem).'
+                ],
+                strategy: 'É a última estação! Não tentem fazer 50 reps seguidas se não tiverem lastro. Façam séries rápidas de 15 a 20 repetições cada e troquem rápido (o parceiro pega a bola no ar ou assim que quicar).',
+                errors: 'Agachamento curto (não quebrar a paralela), não atingir o centro do alvo na parede ou deixar os cotovelos abrirem demais cansando os ombros.',
+                faqs: [
+                    {
+                        q: 'Qual a altura do alvo e o peso da bola?',
+                        a: 'Referência Open: bola de 6 kg no alvo a 3,00 m (masculino) e bola de 4 kg no alvo a 2,70 m (feminino).'
+                    },
+                    {
+                        q: 'O parceiro pode pegar a bola direto da parede na troca?',
+                        a: 'Sim! Enquanto um faz a última repetição da série, o parceiro se posiciona ao lado, recebe a bola na descida e já emenda o agachamento sem parar.'
+                    },
+                    {
+                        q: 'Como evitar que os ombros falhem no final?',
+                        a: 'Use o impulso das pernas e do quadril para lançar a bola e baixe levemente os braços enquanto a bola está no ar para aliviar a tensão nos ombros.'
+                    }
+                ],
+                keywords: {
+                    'alvo': 'Alvo a 3,00 m (masculino) ou 2,70 m (feminino). A bola deve tocar claramente no centro do alvo.',
+                    'agachamento': 'Desça o quadril abaixo da linha do joelho em toda repetição para evitar no-rep.',
+                    'serie': 'Séries de 15 a 20 repetições por atleta mantêm o ritmo altíssimo até bater as 100 reps!'
+                }
+            }
+        ];
+
+        // Estado da aplicação
+        let completedStations = new Set();
+        let currentModalExercise = null;
+        
+        // Variáveis do Cronômetro
+        let timerInterval = null;
+        let secondsElapsed = 0;
+        let isTimerRunning = false;
+
+        // Inicialização ao carregar a página
+        document.addEventListener('DOMContentLoaded', () => {
+            loadSavedState();
+            renderExercises();
+            renderSummaryTable();
+            updateProgressUI();
+        });
+
+        // Carregar estado salvo no localStorage
+        function loadSavedState() {
+            try {
+                const saved = localStorage.getItem('hyrox_dupla_completed');
+                if (saved) {
+                    completedStations = new Set(JSON.parse(saved));
+                }
+            } catch (e) {
+                console.warn('Não foi possível carregar estado salvo:', e);
+            }
+        }
+
+        // Salvar estado no localStorage
+        function saveState() {
+            try {
+                localStorage.setItem('hyrox_dupla_completed', JSON.stringify([...completedStations]));
+            } catch (e) {
+                console.warn('Não foi possível salvar estado:', e);
+            }
+        }
+
+        // Renderizar Cards dos Exercícios
+        function renderExercises() {
+            const grid = document.getElementById('exercises-grid');
+            grid.innerHTML = '';
+
+            exercisesData.forEach((ex) => {
+                const isDone = completedStations.has(ex.id);
+                const card = document.createElement('div');
+                card.className = `group relative bg-hyrox-card border ${isDone ? 'border-emerald-500/60 bg-emerald-950/10' : 'border-hyrox-border hover:border-hyrox-yellow/70'} rounded-2xl overflow-hidden transition-all duration-300 flex flex-col justify-between shadow-lg print-card`;
+
+                card.innerHTML = `
+                    <div>
+                        <!-- Topo com Imagem em Miniatura e Checkbox -->
+                        <div class="relative h-36 bg-zinc-800 overflow-hidden cursor-pointer" onclick="openModal('${ex.id}')">
+                            <img 
+                                src="${ex.image}" 
+                                alt="${ex.name}" 
+                                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ${isDone ? 'opacity-40 grayscale' : 'opacity-75'}"
+                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                            >
+                            <!-- Fallback SVG caso offline -->
+                            <div class="hidden w-full h-full items-center justify-center bg-zinc-800 text-hyrox-yellow/60">
+                                <i class="fa-solid ${ex.icon} text-4xl"></i>
+                            </div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-hyrox-card via-hyrox-card/30 to-transparent"></div>
+                            
+                            <!-- Número e Categoria -->
+                            <div class="absolute top-3 left-3 flex items-center gap-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-black/75 backdrop-blur-md text-hyrox-yellow font-mono font-bold text-xs border border-white/10">
+                                    #${ex.order}
+                                </span>
+                                <span class="px-2.5 py-1 rounded-lg bg-black/60 backdrop-blur-md text-zinc-300 text-[11px] font-medium">
+                                    ${ex.category}
+                                </span>
+                            </div>
+
+                            <!-- Botão Checkbox Rápido -->
+                            <button 
+                                onclick="event.stopPropagation(); toggleStation('${ex.id}')" 
+                                class="no-print absolute top-3 right-3 w-8 h-8 rounded-lg ${isDone ? 'bg-emerald-500 text-black' : 'bg-black/60 hover:bg-zinc-800 text-zinc-300 border border-white/15'} flex items-center justify-center transition shadow-md"
+                                title="${isDone ? 'Desmarcar estação' : 'Marcar como concluída'}"
+                            >
+                                <i class="fa-solid ${isDone ? 'fa-check' : 'fa-check opacity-40'} text-sm"></i>
+                            </button>
+                        </div>
+
+                        <!-- Corpo do Card -->
+                        <div class="p-5 pt-2">
+                            <div class="flex items-baseline justify-between gap-2 mb-1">
+                                <h3 class="font-display text-2xl font-bold uppercase tracking-tight ${isDone ? 'text-zinc-400 line-through' : 'text-white'}">
+                                    ${ex.name}
+                                </h3>
+                            </div>
+                            
+                            <div class="flex items-center justify-between bg-zinc-950/80 border border-zinc-800/80 rounded-xl px-3.5 py-2.5 my-3">
+                                <div>
+                                    <span class="text-[10px] uppercase tracking-wider text-zinc-400 block">Total da Dupla</span>
+                                    <span class="font-display text-xl font-bold text-hyrox-yellow">${ex.total}</span>
+                                </div>
+                                <div class="text-right">
+                                    <span class="text-[10px] uppercase tracking-wider text-zinc-500 block">Sugestão</span>
+                                    <span class="text-xs font-medium text-zinc-300">${ex.splitHint}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botão de Ação para Ver Foto, Execução e Tirar Dúvidas -->
+                    <div class="px-5 pb-5 no-print">
+                        <button 
+                            onclick="openModal('${ex.id}')" 
+                            class="w-full py-2.5 px-4 rounded-xl bg-zinc-800 hover:bg-hyrox-yellow text-zinc-200 hover:text-black font-semibold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2 border border-zinc-700 hover:border-hyrox-yellow group-hover:shadow-md"
+                        >
+                            <i class="fa-solid fa-circle-question text-hyrox-yellow group-hover:text-black transition-colors"></i>
+                            <span>Ver execução e tirar dúvidas</span>
+                        </button>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+        }
+
+        // Renderizar Tabela Resumo Consolidada
+        function renderSummaryTable() {
+            const tbody = document.getElementById('summary-table-body');
+            tbody.innerHTML = '';
+
+            exercisesData.forEach((ex) => {
+                const isDone = completedStations.has(ex.id);
+                const tr = document.createElement('tr');
+                tr.className = `hover:bg-zinc-900/50 transition ${isDone ? 'opacity-50' : ''}`;
+                tr.innerHTML = `
+                    <td class="py-3.5 px-6 font-mono text-xs text-zinc-500 font-bold">${ex.order}</td>
+                    <td class="py-3.5 px-6 font-bold text-white flex items-center gap-2.5">
+                        <i class="fa-solid ${ex.icon} text-hyrox-yellow w-4 text-center"></i>
+                        <span class="${isDone ? 'line-through text-zinc-400' : ''}">${ex.name}</span>
+                    </td>
+                    <td class="py-3.5 px-6 font-display font-bold text-base text-hyrox-yellow">${ex.total}</td>
+                    <td class="py-3.5 px-6 text-zinc-400 text-xs hidden sm:table-cell">${ex.splitHint}</td>
+                    <td class="py-3.5 px-6 text-right no-print">
+                        <button onclick="openModal('${ex.id}')" class="text-xs font-semibold text-hyrox-yellow hover:underline inline-flex items-center gap-1">
+                            <i class="fa-solid fa-circle-info"></i> Dúvidas
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Alternar status de conclusão de uma estação
+        function toggleStation(id) {
+            if (completedStations.has(id)) {
+                completedStations.delete(id);
+            } else {
+                completedStations.add(id);
+            }
+            saveState();
+            renderExercises();
+            renderSummaryTable();
+            updateProgressUI();
+            if (currentModalExercise && currentModalExercise.id === id) {
+                updateModalCheckButton();
+            }
+        }
+
+        function resetChecklist() {
+            completedStations.clear();
+            saveState();
+            renderExercises();
+            renderSummaryTable();
+            updateProgressUI();
+        }
+
+        function updateProgressUI() {
+            const total = exercisesData.length;
+            const done = completedStations.size;
+            const pct = Math.round((done / total) * 100);
+            
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+            document.getElementById('progress-text').textContent = `${done} / ${total}`;
+        }
+
+        // Funções do Modal Interativo
+        function openModal(id) {
+            const ex = exercisesData.find(item => item.id === id);
+            if (!ex) return;
+
+            currentModalExercise = ex;
+
+            // Configurar Imagem e Fallback
+            const imgEl = document.getElementById('modal-image');
+            const fallbackEl = document.getElementById('modal-svg-fallback');
+            imgEl.style.display = 'block';
+            fallbackEl.classList.add('hidden');
+            imgEl.src = ex.image;
+            imgEl.onerror = () => {
+                imgEl.style.display = 'none';
+                fallbackEl.classList.remove('hidden');
+                fallbackEl.innerHTML = `
+                    <i class="fa-solid ${ex.icon} text-6xl mb-3"></i>
+                    <span class="font-display uppercase tracking-wider text-sm text-zinc-400">${ex.name}</span>
+                `;
+            };
+
+            // Preencher textos
+            document.getElementById('modal-badge').textContent = ex.category;
+            document.getElementById('modal-title').textContent = ex.name;
+            document.getElementById('modal-volume').textContent = ex.total;
+            document.getElementById('modal-strategy').textContent = ex.strategy;
+            document.getElementById('modal-errors').textContent = ex.errors;
+
+            // Preencher lista de passos
+            const stepsList = document.getElementById('modal-steps');
+            stepsList.innerHTML = ex.steps.map(step => `<li>${step}</li>`).join('');
+
+            // Preencher botões de FAQ
+            const faqContainer = document.getElementById('modal-faq-buttons');
+            faqContainer.innerHTML = ex.faqs.map((faq, index) => `
+                <button 
+                    type="button"
+                    onclick="showFaqAnswer(${index})"
+                    class="text-left text-xs bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 hover:border-hyrox-yellow text-zinc-200 px-3 py-2 rounded-xl transition flex items-center gap-1.5"
+                >
+                    <i class="fa-regular fa-comment-dots text-hyrox-yellow shrink-0"></i>
+                    <span>${faq.q}</span>
+                </button>
+            `).join('');
+
+            // Resetar caixa de resposta Q&A
+            document.getElementById('custom-question-input').value = '';
+            const responseBox = document.getElementById('qa-response-box');
+            responseBox.classList.add('hidden');
+
+            updateModalCheckButton();
+
+            // Exibir Modal
+            const modal = document.getElementById('exercise-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('exercise-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+            currentModalExercise = null;
+        }
+
+        function updateModalCheckButton() {
+            if (!currentModalExercise) return;
+            const btn = document.getElementById('modal-check-btn');
+            const isDone = completedStations.has(currentModalExercise.id);
+            if (isDone) {
+                btn.innerHTML = `<i class="fa-solid fa-square-check text-emerald-400"></i> <span>Estação concluída!</span>`;
+                btn.classList.add('border', 'border-emerald-500/40');
+            } else {
+                btn.innerHTML = `<i class="fa-regular fa-square-check text-hyrox-yellow"></i> <span>Marcar estação como concluída</span>`;
+                btn.classList.remove('border', 'border-emerald-500/40');
+            }
+        }
+
+        function toggleCurrentModalCheck() {
+            if (currentModalExercise) {
+                toggleStation(currentModalExercise.id);
+            }
+        }
+
+        // Exibir resposta de FAQ clicada
+        function showFaqAnswer(faqIndex) {
+            if (!currentModalExercise) return;
+            const faq = currentModalExercise.faqs[faqIndex];
+            if (!faq) return;
+
+            displayQaResponse(faq.q, faq.a);
+        }
+
+        // Responder dúvida digitada pelo usuário com busca inteligente por palavras-chave
+        function handleCustomQuestion(event) {
+            event.preventDefault();
+            if (!currentModalExercise) return;
+
+            const input = document.getElementById('custom-question-input');
+            const question = input.value.trim();
+            if (!question) return;
+
+            const qLower = question.toLowerCase();
+            let answer = '';
+
+            // 1. Verificar palavras-chave específicas do exercício
+            for (const [key, val] of Object.entries(currentModalExercise.keywords)) {
+                if (qLower.includes(key)) {
+                    answer = val;
+                    break;
+                }
+            }
+
+            // 2. Verificar regras gerais da dupla se não achou palavra-chave específica
+            if (!answer) {
+                if (qLower.includes('dividir') || qLower.includes('metade') || qLower.includes('dupla') || qLower.includes('troca')) {
+                    answer = `Para ${currentModalExercise.name} (${currentModalExercise.total}), a divisão recomendada é: ${currentModalExercise.splitHint}. Lembre-se da regra da dupla: enquanto um executa sua parte, o outro descansa e se prepara para uma transição rápida!`;
+                } else if (qLower.includes('oficial') || qLower.includes('regulamento') || qLower.includes('doubles')) {
+                    answer = `Importante: as distâncias deste treino (${currentModalExercise.total} no ${currentModalExercise.name}) seguem o formato HYROX individual como referência adaptada para a dupla, não sendo o regulamento oficial da categoria Doubles.`;
+                } else if (qLower.includes('erro') || qLower.includes('falta') || qLower.includes('no-rep') || qLower.includes('no rep')) {
+                    answer = `Atenção aos principais erros no ${currentModalExercise.name}: ${currentModalExercise.errors}`;
+                } else {
+                    // Resposta contextualizada combinando estratégia e execução
+                    answer = `Sobre o ${currentModalExercise.name} (${currentModalExercise.total}): ${currentModalExercise.strategy} Ponto-chave de técnica: ${currentModalExercise.steps[0]}`;
+                }
+            }
+
+            displayQaResponse(`Sua dúvida: "${question}"`, answer);
+            input.value = '';
+        }
+
+        function displayQaResponse(title, text) {
+            const box = document.getElementById('qa-response-box');
+            document.getElementById('qa-question-title').textContent = title;
+            document.getElementById('qa-answer-text').textContent = text;
+            box.classList.remove('hidden');
+            box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Fechar modal ao clicar fora ou pressionar ESC
+        document.getElementById('exercise-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'exercise-modal') {
+                closeModal();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Lógica do Cronômetro
+        function formatTime(totalSeconds) {
+            const hrs = Math.floor(totalSeconds / 3600);
+            const mins = Math.floor((totalSeconds % 3600) / 60);
+            const secs = totalSeconds % 60;
+            return [hrs, mins, secs].map(v => v < 10 ? '0' + v : v).join(':');
+        }
+
+        function toggleTimer() {
+            const btnIcon = document.getElementById('timer-btn-icon');
+            const btnText = document.getElementById('timer-btn-text');
+            const timerIcon = document.getElementById('timer-icon');
+
+            if (isTimerRunning) {
+                clearInterval(timerInterval);
+                isTimerRunning = false;
+                btnIcon.className = 'fa-solid fa-play';
+                btnText.textContent = 'Continuar';
+                timerIcon.classList.remove('animate-spin');
+            } else {
+                timerInterval = setInterval(() => {
+                    secondsElapsed++;
+                    document.getElementById('timer-display').textContent = formatTime(secondsElapsed);
+                }, 1000);
+                isTimerRunning = true;
+                btnIcon.className = 'fa-solid fa-pause';
+                btnText.textContent = 'Pausar';
+            }
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            isTimerRunning = false;
+            secondsElapsed = 0;
+            document.getElementById('timer-display').textContent = '00:00:00';
+            document.getElementById('timer-btn-icon').className = 'fa-solid fa-play';
+            document.getElementById('timer-btn-text').textContent = 'Iniciar';
+        }
+    </script>
+</body>
+</html>
